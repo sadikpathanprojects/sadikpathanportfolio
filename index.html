@@ -221,11 +221,17 @@ button:focus-visible {
 
 /* PROFILE IMAGE */
 
-/* Profile container */
+/* Main profile container */
 
 .profile-box {
-    min-height: 370px;
-    background: linear-gradient(145deg, #1a3462, #3e6ae3);
+    min-height: 400px;
+    background: linear-gradient(
+        145deg,
+        #101f42,
+        #284d9c,
+        #172b58
+    );
+
     border-radius: 30px;
 
     display: flex;
@@ -236,70 +242,172 @@ button:focus-visible {
     position: relative;
 }
 
-/* Animated profile image */
+/* Orbit container */
+
+.profile-orbit {
+    width: 280px;
+    height: 280px;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Profile image frame */
+
+.profile-frame {
+    width: 215px;
+    height: 215px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    position: relative;
+    z-index: 3;
+
+    border: 5px solid white;
+
+    box-shadow:
+        0 0 25px rgba(0, 220, 255, 0.5),
+        0 0 55px rgba(50, 103, 232, 0.4);
+}
+
+/* Image */
 
 .profile-image {
-    width: 230px;
-    height: 230px;
+    width: 100%;
+    height: 100%;
 
     object-fit: cover;
     border-radius: 50%;
 
-    border: 5px solid #ffffff;
+    transition: transform 0.6s ease;
+}
+
+.profile-frame:hover .profile-image {
+    transform: scale(1.12);
+}
+
+/* Rotating rings */
+
+.orbit-ring {
+    position: absolute;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+/* First ring */
+
+.ring-one {
+    width: 260px;
+    height: 260px;
+
+    border: 3px solid transparent;
+
+    border-top-color: #00e5ff;
+    border-bottom-color: #00e5ff;
+
+    animation: rotateClockwise 6s linear infinite;
 
     box-shadow:
-        0 0 20px rgba(50, 103, 232, 0.5),
-        0 0 40px rgba(50, 103, 232, 0.3);
-
-    animation:
-        floating 4s ease-in-out infinite,
-        glowing 3s ease-in-out infinite;
-
-    transition: transform 0.4s ease;
+        0 0 15px rgba(0, 229, 255, 0.3);
 }
 
-/* Floating animation */
+/* Second ring */
 
-@keyframes floating {
-    0%, 100% {
-        transform: translateY(0);
-    }
+.ring-two {
+    width: 290px;
+    height: 290px;
 
-    50% {
-        transform: translateY(-15px);
-    }
+    border: 2px dashed rgba(255, 255, 255, 0.7);
+
+    animation: rotateCounterClockwise 12s linear infinite;
 }
 
-/* Glowing border animation */
+/* Clockwise rotation */
 
-@keyframes glowing {
-    0%, 100% {
-        box-shadow:
-            0 0 15px rgba(255, 255, 255, 0.5),
-            0 0 30px rgba(50, 103, 232, 0.4);
+@keyframes rotateClockwise {
+    from {
+        transform: rotate(0deg);
     }
 
-    50% {
-        box-shadow:
-            0 0 30px rgba(255, 255, 255, 0.9),
-            0 0 60px rgba(50, 103, 232, 0.8);
+    to {
+        transform: rotate(360deg);
     }
 }
 
-/* Hover zoom effect */
+/* Counterclockwise rotation */
 
-.profile-image:hover {
-    transform: scale(1.08);
+@keyframes rotateCounterClockwise {
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+/* Subtle light sweep */
+
+.profile-frame::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        120deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.22) 50%,
+        transparent 65%
+    );
+
+    transform: translateX(-150%);
+
+    animation: lightSweep 5s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+@keyframes lightSweep {
+    0%, 65% {
+        transform: translateX(-150%);
+    }
+
+    100% {
+        transform: translateX(150%);
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    .profile-box {
+        min-height: 350px;
+    }
+
+    .profile-orbit {
+        transform: scale(0.85);
+    }
 }
 
 /* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-    .profile-image {
+    .orbit-ring,
+    .profile-frame::after {
         animation: none;
-        transition: none;
     }
 }
+
+
+
+
 
 
 
@@ -696,16 +804,28 @@ footer {
         </div>
     </div>
 
-    <div class="profile-box">
-        <img
-            src="pathan.jpeg"
-            alt="Sadik Pathan"
-            class="profile-image"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
 
-        <div class="profile-fallback">SP</div>
+    
+    <div class="profile-box">
+
+    <div class="profile-orbit">
+
+        <div class="orbit-ring ring-one"></div>
+        <div class="orbit-ring ring-two"></div>
+
+        <div class="profile-frame">
+            <img
+                src="pathan.jpeg"
+                alt="Sadik Pathan"
+                class="profile-image"
+            >
+        </div>
+
     </div>
 
+</div>
+
+    
 </section>
 
 <!-- ABOUT -->
