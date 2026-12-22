@@ -797,230 +797,7 @@ footer {
         transition: none !important;
     }
 }
-
-   /* =====================================
-   ANIMATED WORK EXPERIENCE TIMELINE
-===================================== */
-
-.experience-timeline {
-    position: relative;
-
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-
-    gap: 60px;
-
-    align-items: start;
-
-    padding: 40px 0;
-}
-
-/* Center timeline */
-
-.experience-timeline::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    bottom: 0;
-    left: 50%;
-
-    width: 4px;
-
-    background: #dce6ff;
-
-    transform: translateX(-50%);
-
-    border-radius: 10px;
-}
-
-/* Animated glowing line */
-
-.experience-timeline::after {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 50%;
-
-    width: 4px;
-    height: 0;
-
-    background: linear-gradient(
-        to bottom,
-        #3267e8,
-        #00e5ff
-    );
-
-    transform: translateX(-50%);
-
-    border-radius: 10px;
-
-    box-shadow:
-        0 0 15px rgba(50, 103, 232, 0.6);
-
-    transition: height 1.8s ease;
-}
-
-/* Activate timeline */
-
-.experience-timeline.timeline-visible::after {
-    height: 100%;
-}
-
-/* Experience cards */
-
-.experience-timeline .experience-card {
-    position: relative;
-
-    background: white;
-
-    border: 1px solid #e1e8f2;
-
-    border-radius: 20px;
-
-    padding: 30px;
-
-    box-shadow:
-        0 10px 35px rgba(27, 50, 94, 0.08);
-
-    opacity: 0;
-
-    transition:
-        opacity 0.9s ease,
-        transform 0.9s ease,
-        box-shadow 0.3s ease,
-        border-color 0.3s ease;
-}
-
-/* HCLTech enters from left */
-
-.experience-left {
-    transform: translateX(-70px);
-}
-
-/* TCS enters from right */
-
-.experience-right {
-    transform: translateX(70px);
-}
-
-/* Cards become visible */
-
-.experience-timeline .experience-card.show {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-/* Timeline dots */
-
-.experience-timeline .experience-card::before {
-    content: "";
-
-    position: absolute;
-
-    top: 35px;
-
-    width: 18px;
-    height: 18px;
-
-    background: #3267e8;
-
-    border: 4px solid white;
-
-    border-radius: 50%;
-
-    box-shadow:
-        0 0 0 4px #dce6ff,
-        0 0 20px rgba(50, 103, 232, 0.5);
-
-    z-index: 3;
-}
-.experience-timeline .experience-left::before {
-    right: -45px;
-    left: auto;
-}
-
-.experience-timeline .experience-right::before {
-    left: -45px;
-    right: auto;
-}
-
-/* Hover glow */
-
-.experience-timeline .experience-card.show:hover {
-    transform: translateY(-8px);
-
-    border-color: #3267e8;
-
-    box-shadow:
-        0 15px 40px rgba(50, 103, 232, 0.18);
-}
-
-/* Company headings */
-
-.experience-timeline .experience-card h3 {
-    color: #17243a;
-    font-size: 23px;
-}
-
-/* Dates */
-
-.experience-timeline .experience-date {
-    color: #3267e8;
-    font-weight: 800;
-}
-
-/* =====================================
-   MOBILE RESPONSIVENESS
-===================================== */
-
-@media (max-width: 900px) {
-
-    .experience-timeline {
-        grid-template-columns: 1fr;
-        gap: 30px;
-
-        padding-left: 30px;
-    }
-
-    .experience-timeline::before,
-    .experience-timeline::after {
-        left: 5px;
-    }
-
-    .experience-left,
-    .experience-right {
-        transform: translateY(40px);
-    }
-
-    .experience-timeline .experience-card.show {
-        transform: translateY(0);
-    }
-
-    .experience-timeline .experience-card::before {
-        left: -43px;
-        right: auto;
-    }
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .experience-timeline .experience-card {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-
-    .experience-timeline::after {
-        height: 100%;
-        transition: none;
-    }
-} 
+    
 </style>
 </head>
 
@@ -1343,11 +1120,11 @@ footer {
             <h2>Work Experience</h2>
         </div>
 
-        <div class="experience-timeline">
+        <div class="experience-grid">
 
             <!-- HCLTECH -->
 
-            <div class="experience-card experience-left">
+            <div class="experience-card">
 
                 <div class="experience-date">
                     November 2024 – Present
@@ -1441,7 +1218,7 @@ footer {
 
             <!-- TCS -->
 
-            <div class="experience-card experience-right">
+            <div class="experience-card">
 
                 <div class="experience-date">
                     July 2021 – November 2024
@@ -2308,73 +2085,6 @@ if ("IntersectionObserver" in window) {
 
     counters.forEach(animateCounter);
 
-}
-
-// =====================================
-// ANIMATED WORK EXPERIENCE
-// =====================================
-
-const experienceTimeline = document.querySelector(
-    ".experience-timeline"
-);
-
-const experienceCards = document.querySelectorAll(
-    ".experience-timeline .experience-card"
-);
-
-const reduceExperienceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches;
-
-if (experienceTimeline) {
-
-    if (
-        reduceExperienceMotion ||
-        !("IntersectionObserver" in window)
-    ) {
-
-        experienceTimeline.classList.add("timeline-visible");
-
-        experienceCards.forEach(card => {
-            card.classList.add("show");
-        });
-
-    } else {
-
-        const experienceObserver = new IntersectionObserver(
-            (entries, observer) => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        experienceTimeline.classList.add(
-                            "timeline-visible"
-                        );
-
-                        experienceCards.forEach((card, index) => {
-
-                            setTimeout(() => {
-
-                                card.classList.add("show");
-
-                            }, index * 350);
-
-                        });
-
-                        observer.unobserve(entry.target);
-                    }
-
-                });
-
-            },
-            {
-                threshold: 0.15
-            }
-        );
-
-        experienceObserver.observe(experienceTimeline);
-    }
 }
     
 </script>
