@@ -35,6 +35,25 @@ body {
     line-height: 1.7;
 }
 
+#typing-text {
+    color: #3267e8;
+}
+
+.cursor {
+    color: #3267e8;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
 a {
     text-decoration: none;
     color: inherit;
@@ -580,7 +599,8 @@ footer {
         </div>
 
         <h1>
-            Hi, I'm <span>Sadik Pathan.</span>
+            <span id="typing-text"></span>
+            <span class="cursor">|</span>
         </h1>
 
         <p class="hero-description">
@@ -1650,7 +1670,20 @@ filterButtons.forEach(function(button) {
 // Show all projects initially
 
 filterProjects("All");
+const text = "Hi, I'm Sadik Pathan.";
+const typingElement = document.getElementById("typing-text");
 
+let index = 0;
+
+function typeText() {
+    if (index < text.length) {
+        typingElement.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeText, 100);
+    }
+}
+
+typeText();
 </script>
 
 </body>
